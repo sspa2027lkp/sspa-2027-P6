@@ -154,7 +154,7 @@ table.cmp tbody tr:hover{outline:2px solid #0f5c6566;outline-offset:-2px}
 
   <header class="hero">
     <h1>升中選校參考報告工具（2027 年 9 月入讀中一）</h1>
-    <p class="sub">公開選校參考工具：任何家長或同學可直接選擇大約 Band、授課語言意向及性別查閱報告；如在上方輸入<strong>媽媽手提電話號碼（8 位數字）</strong>登入個人帳戶，系統會自動識別並儲存你的 <strong>★ 心水學校、志願次序草稿及個人備註</strong>，方便隨時跨手機或電腦重溫及列印。</p>
+    <p class="sub">公開選校參考工具：任何家長或同學可直接選擇大約 Band、授課語言意向及性別查閱報告；如在上方<strong>輸入密碼</strong>登入個人帳戶，系統會自動識別並儲存你的 <strong>★ 心水學校、志願次序草稿及個人備註</strong>，方便隨時跨手機或電腦重溫及列印。</p>
     <div class="meta">
       <span>資料更新及核對：2026 年 12 月 13 日（香港時間）</span>
       <span>學校資料及收費：《中學概覽 2026/2027》網上版及基準資料表</span>
@@ -224,13 +224,13 @@ table.cmp tbody tr:hover{outline:2px solid #0f5c6566;outline-offset:-2px}
     <ul style="margin:.3rem 0;padding-left:1.25rem">
       <li>教育局並無公布官方中學 Band 1、Band 2 或 Band 3 名單。本工具所列「估計 Band」只轉載 <a href="https://banding.hk/hk-secondary-schools-banding/">banding.hk</a> 於 2026 年 10 月更新的公開估計名單，只供參考，並非教育局評級。</li>
       <li>未列入上述公開名單的學校（例如荃灣區及葵青區部分資助中學），報告一律標示「未有可靠 band 資料」，<strong>絕不自行填上估計組別</strong>，並於附錄提供對照表及本區學校完整資料卡，以免遺漏本區選擇。</li>
-      <li>個人帳戶私隱：本公開網頁程式碼內<strong>不含任何電話號碼或學生姓名</strong>；登入後瀏覽器只保存隨機憑證及雜湊索引，不會儲存明文電話號碼。</li>
+      <li>個人帳戶私隱：本公開網頁程式碼內<strong>不含任何個人密碼或學生姓名</strong>；登入後瀏覽器只保存隨機憑證及雜湊索引，不會儲存明文密碼。</li>
       <li>學校基本資料、授課語言、收費及自行計分比重已按《中學概覽 2026/2027》網上版及基準資料表清理核對；2027 自行面試日期凡由學校官網明確公布者均標註「官網公布」，其餘標示待校方通知，不作猜測。報名前請以教育局 <a href="https://www.edb.gov.hk/tc/edu-system/primary-secondary/spa-systems/secondary-spa/general-info/handbook-for-dp.html">2027 入學自行手冊</a> 及各校官網最新章程為準。</li>
     </ul>
   </section>
 
   <div id="report">
-    <section id="report-empty" class="warn">請在上方選擇「大約 Band」並按「產生選校參考報告」（或先在頂部輸入媽媽手提電話號碼載入已儲存的心水清單）。</section>
+    <section id="report-empty" class="warn">請在上方選擇「大約 Band」並按「產生選校參考報告」（或先在頂部輸入密碼載入已儲存的心水清單）。</section>
   </div>
 </div>
 <script>
@@ -548,7 +548,7 @@ window.SCHOOLS_DATA = {"meta":{"title":"升中選校參考資料表","built":"20
           auth.errorMsg = "";
         } else if (resp && resp.expired) {
           auth.loggedIn = false;
-          auth.errorMsg = resp.error || "登入已過期，請重新輸入電話號碼。";
+          auth.errorMsg = String(resp.error || "登入已過期，請重新輸入密碼。").replace(/媽媽電話號碼|手提電話號碼|電話號碼|電話/g, "密碼");
           saveSessionRecord();
         } else {
           auth.syncStatus = "暫存於本機（雲端稍後重試）";
@@ -564,7 +564,7 @@ window.SCHOOLS_DATA = {"meta":{"title":"升中選校參考資料表","built":"20
   function loginWithPhone(rawInput) {
     var phone = normalizeHkPhone(rawInput);
     if (!phone) {
-      auth.errorMsg = "請輸入有效的 8 位香港手提電話號碼（例如 91234567，毋須空格）。";
+      auth.errorMsg = "密碼格式不正確，請重新輸入 8 位數字密碼。";
       renderAccountBar();
       return;
     }
@@ -585,7 +585,7 @@ window.SCHOOLS_DATA = {"meta":{"title":"升中選校參考資料表","built":"20
         }).then(function (resp) {
           auth.busy = false;
           if (!resp || !resp.ok) {
-            auth.errorMsg = (resp && resp.error) || "未能登入，請確認電話號碼無誤。";
+            auth.errorMsg = String((resp && resp.error) || "未能登入，請確認密碼無誤。").replace(/媽媽電話號碼|手提電話號碼|電話號碼|電話/g, "密碼");
             renderAccountBar();
             return;
           }
@@ -716,7 +716,7 @@ window.SCHOOLS_DATA = {"meta":{"title":"升中選校參考資料表","built":"20
         '<div class="acc-form">' +
           '<a href="#fav-panel-box" class="btn secondary" style="padding:.35rem .8rem;font-size:.86rem">查看我的心水（' + sc + "）</a>" +
           (sc > 0 ? '<button type="button" class="pill" id="btnPrintMyFav">只列印我的心水清單</button>' : "") +
-          '<button type="button" class="pill" id="btnLogout">登出／切換電話</button>' +
+          '<button type="button" class="pill" id="btnLogout">登出／切換帳戶</button>' +
         "</div>" +
         (auth.errorMsg ? '<p class="acc-msg err">' + escapeHtml(auth.errorMsg) + "</p>" : "");
 
@@ -742,11 +742,11 @@ window.SCHOOLS_DATA = {"meta":{"title":"升中選校參考資料表","built":"20
     bar.className = "account-bar no-print";
     bar.innerHTML =
       '<div class="acc-info">' +
-        '<div class="acc-title"><span>個人心水登入（用媽媽手提電話號碼儲存心水學校）</span></div>' +
-        '<div class="acc-desc">直接輸入媽媽 8 位香港手提電話號碼，系統會自動識別你的專屬帳戶並載入／儲存 ★ 心水學校與備註。不登入亦可直接在下方公開查閱選校報告。</div>' +
+        '<div class="acc-title"><span>個人心水登入（儲存及載入心水學校）</span></div>' +
+        '<div class="acc-desc">輸入個人密碼即可載入／自動儲存你的 ★ 心水學校與備註。不登入亦可直接在下方公開查閱選校報告。</div>' +
       "</div>" +
       '<form id="loginForm" class="acc-form" autocomplete="off">' +
-        '<input id="inpPhone" class="inp-phone" type="' + (auth.showPhone ? "tel" : "password") + '" inputmode="numeric" maxlength="15" placeholder="輸入媽媽 8 位電話" aria-label="媽媽 8 位手提電話號碼"' + (auth.busy ? " disabled" : "") + ">" +
+        '<input id="inpPhone" class="inp-phone" type="' + (auth.showPhone ? "text" : "password") + '" inputmode="numeric" maxlength="15" placeholder="輸入密碼" aria-label="輸入密碼"' + (auth.busy ? " disabled" : "") + ">" +
         '<button type="button" class="pill" id="btnTogglePhoneVis">' + (auth.showPhone ? "隱藏" : "顯示") + "</button>" +
         '<button type="submit"' + (auth.busy ? " disabled" : "") + ">" + (auth.busy ? "核對中…" : "登入／載入心水") + "</button>" +
       "</form>" +
@@ -850,9 +850,9 @@ window.SCHOOLS_DATA = {"meta":{"title":"升中選校參考資料表","built":"20
     box.innerHTML =
       '<section class="fav-panel">' +
         "<h2>★ 我的心水學校及志願草稿（共 " + names.length + " 間" +
-          (auth.loggedIn ? "｜帳戶 " + escapeHtml(auth.accountLabel) : "｜尚未登入電話，登入後即可儲存") + "）</h2>" +
+          (auth.loggedIn ? "｜帳戶 " + escapeHtml(auth.accountLabel) : "｜尚未登入，輸入密碼後即可儲存") + "）</h2>" +
         (!auth.loggedIn
-          ? '<p class="note no-print" style="margin:.2rem 0 .55rem;color:#7a4b00"><strong>提示：</strong>你目前尚未輸入電話登入；在頁面頂部輸入<strong>媽媽 8 位手提電話號碼</strong>後，此清單會自動儲存至你的專屬帳戶，換手機或電腦亦可隨時查閱。</p>'
+          ? '<p class="note no-print" style="margin:.2rem 0 .55rem;color:#7a4b00"><strong>提示：</strong>你目前尚未登入；在頁面頂部<strong>輸入密碼</strong>後，此清單會自動儲存至你的專屬帳戶，換手機或電腦亦可隨時查閱。</p>'
           : "") +
         clashHtml +
         '<div class="table-wrap"><table class="cmp" style="min-width:920px"><thead><tr>' +
@@ -1307,7 +1307,7 @@ window.SCHOOLS_DATA = {"meta":{"title":"升中選校參考資料表","built":"20
     var box = $("report");
     if (!box) return;
     if (!state.generated) {
-      box.innerHTML = '<section id="report-empty" class="warn">請在上方選擇「大約 Band」並按「產生選校參考報告」（或先在頂部輸入媽媽手提電話號碼載入已儲存的心水清單）。</section>';
+      box.innerHTML = '<section id="report-empty" class="warn">請在上方選擇「大約 Band」並按「產生選校參考報告」（或先在頂部輸入密碼載入已儲存的心水清單）。</section>';
       return;
     }
     if (!data || !data.schools) {
