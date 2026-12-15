@@ -49,28 +49,12 @@ h3{margin:1.05rem 0 .4rem;font-size:1.06rem}
 .b-t3{background:var(--t3-bg);border-color:#e6d09a;color:var(--t3)}
 .b-t15{background:linear-gradient(135deg,#e6f3f4 0%,#efe7f8 100%);border-color:#b9b4dc;color:#2c2f6b}
 
-/* Band Option Cards & Band 1.5 Strategy Box */
-.band-choice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:.5rem;margin:.35rem 0 .45rem}
-.band-opt-card{position:relative;display:flex;flex-direction:column;gap:.16rem;padding:.55rem .72rem;border:1.5px solid var(--line);border-radius:11px;background:#fff;cursor:pointer;transition:border-color .16s ease,background .16s ease,box-shadow .16s ease}
-.band-opt-card:hover{border-color:var(--dp)}
-.band-opt-card:has(input:checked){border-color:var(--dp);background:#f1f9fa;box-shadow:0 0 0 2px rgba(15,92,101,.13)}
-.band-opt-card.is-b15{border-color:#c2b7e2;background:linear-gradient(145deg,#f7fbfb 0%,#faf7fe 100%)}
-.band-opt-card.is-b15:has(input:checked){border-color:#4c3585;background:linear-gradient(145deg,#eaf5f6 0%,#f2ebfb 100%);box-shadow:0 0 0 2px rgba(91,58,140,.18)}
-.band-opt-top{display:flex;align-items:center;gap:.38rem;font-weight:700;font-size:.96rem;color:var(--ink);flex-wrap:wrap}
-.band-opt-top input{margin:0}
-.band-opt-sub{font-size:.78rem;color:var(--muted);line-height:1.38;padding-left:1.32rem}
-.strategy-15-box{margin:.75rem 0;padding:.85rem 1rem;border-radius:12px;border:1.5px solid #c5bce3;background:linear-gradient(135deg,#f3fafb 0%,#f8f4fd 100%);color:#1f243d}
-.strategy-15-box h3{margin:0 0 .42rem;font-size:1.02rem;color:#3b2667;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
-.strategy-15-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem}
-@media(max-width:860px){.strategy-15-grid{grid-template-columns:1fr}}
-.strategy-15-item{background:rgba(255,255,255,.9);border:1px solid #d8d0ee;border-radius:9px;padding:.52rem .7rem;font-size:.86rem;line-height:1.5}
-.strategy-15-item b{display:block;color:#2c255a;margin-bottom:.14rem}
-.band-stat-strip{display:flex;flex-wrap:wrap;gap:.38rem .48rem;align-items:center;margin:.5rem 0 .2rem}
-.tier-hint{display:inline-block;font-size:.72rem;font-weight:600;padding:.05rem .4rem;border-radius:6px;margin-top:.18rem}
-.th-reach{background:#e6f3f4;color:#0a3f45;border:1px solid #b5d6d9}
-.th-target{background:#eef0ff;color:#2e2a80;border:1px solid #c7c9ef}
-.th-fit{background:#efe7f8;color:#5b3a8c;border:1px solid #d3c4e8}
-.th-safe{background:#f5f3ff;color:#4c1d95;border:1px dashed #c4b5fd}
+/* Clean Compact Band Pills */
+.band-choice-row{display:flex;flex-wrap:wrap;gap:.45rem .55rem;margin:.3rem 0 .4rem}
+.band-pill-opt{display:inline-flex;align-items:center;gap:.4rem;padding:.38rem .78rem;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font-size:.93rem;font-weight:600;transition:border-color .15s ease,background .15s ease}
+.band-pill-opt:hover{border-color:var(--dp)}
+.band-pill-opt:has(input:checked){border-color:var(--dp);background:var(--dp-bg);color:#0a3f45}
+.band-pill-opt input{margin:0}
 
 /* Personal Login Bar */
 .account-bar{background:linear-gradient(135deg,#e6f3f4 0%,#f5f9ff 100%);border:1.5px solid #9ecbd0;border-radius:16px;padding:.95rem 1.2rem;margin:0 0 .95rem;
@@ -159,8 +143,7 @@ table.cmp tbody tr:hover{outline:2px solid #0f5c6566;outline-offset:-2px}
   table.cmp th.col-act,table.cmp td.col-act{display:none}
   header.hero,section,.card,.school-card,.fav-panel{box-shadow:none;border-color:#bbb}
   a{color:inherit;text-decoration:none}
-  .strategy-15-box{break-inside:avoid;page-break-inside:avoid}
-  .why,.timeline-box,.strategy-15-box,.tier-hint,.badge,.facts>div.box-iv,.facts>div.box-dp,.fav-panel,table.cmp th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .why,.timeline-box,.badge,.facts>div.box-iv,.facts>div.box-dp,.fav-panel,table.cmp th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
 </head>
@@ -187,30 +170,15 @@ table.cmp tbody tr:hover{outline:2px solid #0f5c6566;outline-offset:-2px}
     <p class="note">教育局沒有公布官方中學 Band 1／2／3 名單。報告內的「估計 Band」只轉載已註明的坊間公開來源（banding.hk），並非教育局評級；未列入該來源名單的學校（包括部分荃灣本區及鄰近區中學）會完整列於下方附錄並提供詳細資料卡，不會被填上估計組別。</p>
     <form id="form" class="form-grid">
       <fieldset class="form-full">
-        <legend>大約 Band（必選｜支援 Band 1.5 跨組別並看）</legend>
-        <div class="band-choice-grid">
-          <label class="band-opt-card">
-            <span class="band-opt-top"><input type="radio" name="band" value="Band 1" required> <span>Band 1</span></span>
-            <span class="band-opt-sub">只看估計 Band 1（1A／1B／1C）中學</span>
-          </label>
-          <label class="band-opt-card is-b15">
-            <span class="band-opt-top"><input type="radio" name="band" value="Band 1.5"> <span>Band 1.5</span> <span class="badge b-t15" style="margin:0">Band 1 ＋ 2</span></span>
-            <span class="band-opt-sub">介乎 1 尾至 2 頭邊緣位：同表並看 Band 1 及 Band 2，兼顧衝刺與穩陣</span>
-          </label>
-          <label class="band-opt-card">
-            <span class="band-opt-top"><input type="radio" name="band" value="Band 2"> <span>Band 2</span></span>
-            <span class="band-opt-sub">只看估計 Band 2（2A／2B／2C）中學</span>
-          </label>
-          <label class="band-opt-card">
-            <span class="band-opt-top"><input type="radio" name="band" value="Band 2.5"> <span>Band 2.5</span> <span class="badge b-t2" style="margin:0">Band 2 ＋ 3</span></span>
-            <span class="band-opt-sub">介乎 2 尾至 3 頭邊緣位：同表並看 Band 2 及 Band 3 中學</span>
-          </label>
-          <label class="band-opt-card">
-            <span class="band-opt-top"><input type="radio" name="band" value="Band 3"> <span>Band 3</span></span>
-            <span class="band-opt-sub">只看估計 Band 3 中學</span>
-          </label>
+        <legend>大約 Band（必選）</legend>
+        <div class="band-choice-row">
+          <label class="band-pill-opt"><input type="radio" name="band" value="Band 1" required> Band 1</label>
+          <label class="band-pill-opt"><input type="radio" name="band" value="Band 1.5"> Band 1.5（Band 1＋2）</label>
+          <label class="band-pill-opt"><input type="radio" name="band" value="Band 2"> Band 2</label>
+          <label class="band-pill-opt"><input type="radio" name="band" value="Band 2.5"> Band 2.5（Band 2＋3）</label>
+          <label class="band-pill-opt"><input type="radio" name="band" value="Band 3"> Band 3</label>
         </div>
-        <p class="fine">如成績處於組別邊緣（例如 <strong>Band 1.5</strong>），建議選「Band 1.5（Band 1 ＋ 2）」，產生報告後更可在工具列一鍵聚焦「1B–2B 邊緣核心段」或自由開關 1A–2C 細分組別；下方亦會一併列出本區及鄰近區「未有引用 Band 資料」的附錄學校。</p>
+        <p class="fine">產生報告後，仍可在同頁一併查看本區及鄰近區「未有引用 Band 資料」的附錄學校完整資訊。</p>
       </fieldset>
 
       <fieldset>
@@ -322,8 +290,8 @@ window.SCHOOLS_DATA = {"meta":{"title":"升中選校參考資料表","built":"20
 
   function bandDisplayTitle(bandMode) {
     var norm = normalizeBandModeValue(bandMode);
-    if (norm === "Band 1.5") return "Band 1.5（Band 1 ＋ Band 2 跨組別並看）";
-    if (norm === "Band 2.5") return "Band 2.5（Band 2 ＋ Band 3 跨組別並看）";
+    if (norm === "Band 1.5") return "Band 1.5（Band 1＋2）";
+    if (norm === "Band 2.5") return "Band 2.5（Band 2＋3）";
     return norm || "";
   }
 
@@ -1127,18 +1095,6 @@ window.SCHOOLS_DATA = {"meta":{"title":"升中選校參考資料表","built":"20
       var bandLabel = school.unofficial_band || school.unofficial_band_group;
       parts.push("此校列入主表，是因為已引用的坊間公開來源（banding.hk）估計其屬 " + bandLabel +
         "（非教育局官方評級），並位於" + (school.district === HOME_NET ? "本區荃灣區" : "鄰近建議區" + school.district) + "。");
-      var curMode = normalizeBandModeValue(state.band);
-      if (curMode === "Band 1.5") {
-        if (school.unofficial_band === "Band 1A") {
-          parts.push("在 Band 1.5（1 尾至 2 頭邊緣位）跨組別部署中，此校屬估計 Band 1 前段，競爭較大，一般視作進取衝刺參考。");
-        } else if (school.unofficial_band === "Band 1B" || school.unofficial_band === "Band 1C") {
-          parts.push("在 Band 1.5（1 尾至 2 頭邊緣位）跨組別部署中，此校屬估計 Band 1 中後段，常作為自行階段「一進取」或統一派位爭取上游的進取目標。");
-        } else if (school.unofficial_band === "Band 2A" || school.unofficial_band === "Band 2B") {
-          parts.push("在 Band 1.5（1 尾至 2 頭邊緣位）跨組別部署中，此校屬估計 Band 2 前中段，常作為兼顧下學期呈分試組別浮動的穩陣主力選擇。");
-        } else if (school.unofficial_band === "Band 2C") {
-          parts.push("在 Band 1.5（1 尾至 2 頭邊緣位）跨組別部署中，此校屬估計 Band 2 後段，可作較後志願的穩妥保底參考。");
-        }
-      }
     }
     parts.push("學校為" + (school.finance || "") + genderLabel(school.gender) + "，授課語言分類為「" +
       ((school.moi && (school.moi.short_tag || school.moi.moi_label)) || "見概覽") + "」。");
@@ -1159,53 +1115,6 @@ window.SCHOOLS_DATA = {"meta":{"title":"升中選校參考資料表","built":"20
     return parts.join(" ");
   }
 
-  function bandTierHintHtml(school) {
-    var mode = normalizeBandModeValue(state.band);
-    var ub = school.unofficial_band || "";
-    if (mode === "Band 1.5") {
-      if (ub === "Band 1A") return '<br><span class="tier-hint th-reach">衝刺參考</span>';
-      if (ub === "Band 1B" || ub === "Band 1C") return '<br><span class="tier-hint th-target">進取目標</span>';
-      if (ub === "Band 2A" || ub === "Band 2B") return '<br><span class="tier-hint th-fit">穩陣主力</span>';
-      if (ub === "Band 2C") return '<br><span class="tier-hint th-safe">保底參考</span>';
-    } else if (mode === "Band 2.5") {
-      if (ub === "Band 2A" || ub === "Band 2B") return '<br><span class="tier-hint th-target">進取目標</span>';
-      if (ub === "Band 2C") return '<br><span class="tier-hint th-fit">核心銜接</span>';
-      if (ub === "Band 3") return '<br><span class="tier-hint th-safe">穩陣保底</span>';
-    }
-    return "";
-  }
-
-  function renderBand15StrategyHtml(poolAllSubBands, appendixCount) {
-    var mode = normalizeBandModeValue(state.band);
-    if (mode !== "Band 1.5" && mode !== "Band 2.5") return "";
-    if (mode === "Band 2.5") {
-      var c2 = poolAllSubBands.filter(function (s) { return s.unofficial_band_group === "Band 2"; }).length;
-      var c3 = poolAllSubBands.filter(function (s) { return s.unofficial_band_group === "Band 3"; }).length;
-      return '<div class="strategy-15-box">' +
-        '<h3><span>Band 2.5（Band 2 尾 ～ Band 3 頭邊緣位）跨組別選校部署提示</span><span class="badge b-t2">目前地區符合條件：Band 2 共 ' + c2 + ' 間 ＋ Band 3 共 ' + c3 + ' 間</span></h3>' +
-        '<div class="strategy-15-grid">' +
-          '<div class="strategy-15-item"><b>1. 自行階段（最多 2 間，中學不知次序 1／2）</b>可考慮「一進取（Band 2 中後段）＋ 一穩陣（本區心儀校）」組合，重點對比各校「面試比重」與課外活動計分優勢。</div>' +
-          '<div class="strategy-15-item"><b>2. 兼顧下學期呈分浮動（統一派位乙部）</b>同時把 Band 2C 及口碑穩健的本區中學納入心水觀察，不論最終派位組別落在 Band 2 尾或 Band 3 頭，乙部前中段志願均有穩妥承接。</div>' +
-          '<div class="strategy-15-item"><b>3. 善用下方附錄本區中學（共 ' + appendixCount + ' 間未引用 Band）</b>部分荃灣及葵青本區資助中學未列入坊間估計表而置於附錄，建議一併檢視其授課語言及面試安排。</div>' +
-        '</div>' +
-      '</div>';
-    }
-    var b1Count = poolAllSubBands.filter(function (s) { return s.unofficial_band_group === "Band 1"; }).length;
-    var b2Count = poolAllSubBands.filter(function (s) { return s.unofficial_band_group === "Band 2"; }).length;
-    var coreCount = poolAllSubBands.filter(function (s) {
-      return ["Band 1B", "Band 1C", "Band 2A", "Band 2B"].indexOf(s.unofficial_band) !== -1;
-    }).length;
-    return '<div class="strategy-15-box">' +
-      '<h3><span>Band 1.5（Band 1 尾 ～ Band 2 頭邊緣位）跨組別選校部署參考</span>' +
-        '<span class="badge b-t15">目前地區符合條件：Band 1 共 ' + b1Count + ' 間 ＋ Band 2 共 ' + b2Count + ' 間（當中 1B–2B 邊緣核心段 ' + coreCount + ' 間）</span></h3>' +
-      '<div class="strategy-15-grid">' +
-        '<div class="strategy-15-item"><b>1. 自行分配學位（1 月 4–18 日｜最多 2 間）</b>中學不會知悉你填報的次序 1／2。處於 Band 1.5 的同學常採<strong>「一進取（Band 1B／1C）＋ 一穩陣（Band 2A／2B 或本區高口碑校）」</strong>部署，並留意挑選面試比重較高且面試日不撞期的學校。</div>' +
-        '<div class="strategy-15-item"><b>2. 預留第三次呈分試組別上落空間</b>成績介乎 1 尾與 2 頭，最終派位組別有機會升上 Band 1 尾或落在 Band 2 頭：同時先揀定 <strong>Band 1 中後段（進取目標）</strong> 與 <strong>Band 2 前中段／有英文班中學（穩陣主力）</strong> 放入 ★ 心水，4 月填統一派位表時便可按最新呈分走勢靈活微調。</div>' +
-        '<div class="strategy-15-item"><b>3. 切勿遺漏下方「附錄」荃灣本區中學</b>荃灣本區有部分資助中學（如<strong>何傳耀中學、廖寶珊紀念書院、李炳中學</strong>等）未列入 banding.hk 名單而置於附錄，惟其授課語言及本區乙部網學額對 Band 1–2 同學極具實際價值，宜一併比較。</div>' +
-      '</div>' +
-    '</div>';
-  }
-
   function renderTableRow(s, idx, prefix) {
     var cardId = prefix + "-" + idx;
     var isStar = !!state.starred[s.name_zh];
@@ -1214,7 +1123,7 @@ window.SCHOOLS_DATA = {"meta":{"title":"升中選校參考資料表","built":"20
     var finHtml = escapeHtml(genderLabel(s.gender)) + "<br><span class=\"src\">" + escapeHtml(s.finance || "") + "</span>" +
       ((ca === false || s.finance === "直資") ? '<br><span class="badge b-sq">直資／不參加統派</span>' : "");
     var bandHtml = s.unofficial_band
-      ? '<span class="badge ' + bandClass(s.unofficial_band_group) + '">' + escapeHtml(s.unofficial_band) + "</span>" + bandTierHintHtml(s)
+      ? '<span class="badge ' + bandClass(s.unofficial_band_group) + '">' + escapeHtml(s.unofficial_band) + "</span>"
       : '<span class="badge b-un">未有引用 Band</span>';
     var slotTag = (isStar && curSlot) ? ('<br><span class="badge b-ca">★ ' + escapeHtml(curSlot) + "</span>") : "";
 
@@ -1240,9 +1149,8 @@ window.SCHOOLS_DATA = {"meta":{"title":"升中選校參考資料表","built":"20
     var curSlot = state.slots[nm] || "";
     var curNote = state.notes[nm] || "";
 
-    var cardTierInline = bandTierHintHtml(school).replace("<br>", " ");
     var bandBadge = school.unofficial_band
-      ? '<span class="badge ' + bandClass(school.unofficial_band_group) + '">坊間估計 ' + escapeHtml(school.unofficial_band) + "（非官方）</span>" + cardTierInline
+      ? '<span class="badge ' + bandClass(school.unofficial_band_group) + '">坊間估計 ' + escapeHtml(school.unofficial_band) + "（非官方）</span>"
       : '<span class="badge b-un">未有可靠 band 資料（附錄）</span>';
     var genderB = '<span class="badge">' + escapeHtml(genderLabel(school.gender)) + "</span>";
     var ca = school.admission && school.admission.participates_central_allocation;
@@ -1370,11 +1278,11 @@ window.SCHOOLS_DATA = {"meta":{"title":"升中選校參考資料表","built":"20
       var isCore15 = mode === "Band 1.5" && curSubs.length === 4 &&
         ["Band 1B", "Band 1C", "Band 2A", "Band 2B"].every(function (x) { return curSubs.indexOf(x) !== -1; });
       var isAllSubs = curSubs.length === availSubs.length;
-      subBandRowHtml = '<div class="tb-row"><span class="tb-label">細分組別聚焦：</span>' + subChips +
+      subBandRowHtml = '<div class="tb-row"><span class="tb-label">細分組別：</span>' + subChips +
         (mode === "Band 1.5"
-          ? '<button type="button" class="pill' + (isCore15 ? " active" : "") + '" id="btnFocusCore15">只看 1B–2B 邊緣核心段</button>'
+          ? '<button type="button" class="pill' + (isCore15 ? " active" : "") + '" id="btnFocusCore15">只看 1B–2B</button>'
           : "") +
-        '<button type="button" class="pill' + (isAllSubs ? " active" : "") + '" id="btnAllSubBands">顯示全部 ' + escapeHtml(mode === "Band 1.5" ? "Band 1＋2" : (mode === "Band 2.5" ? "Band 2＋3" : mode)) + "</button>" +
+        '<button type="button" class="pill' + (isAllSubs ? " active" : "") + '" id="btnAllSubBands">全部</button>' +
       "</div>";
     }
 
@@ -1497,7 +1405,6 @@ window.SCHOOLS_DATA = {"meta":{"title":"升中選校參考資料表","built":"20
         '<p class="meta">產生時間：' + escapeHtml(hkNow()) + "</p>" +
         intro +
         renderTimelineHtml() +
-        renderBand15StrategyHtml(poolAllSubBands, appendix.length) +
         renderToolbarHtml(main.length, appendix.length, poolAllSubBands) +
         tableHtml +
       "</section>" +
